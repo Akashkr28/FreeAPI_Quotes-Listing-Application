@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quotes Gallery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen" style="background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 40%, #faf5ff 100%);">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 backdrop-blur-md" style="background: rgba(255,255,255,0.85); border-bottom: 1px solid #ede9fe;">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center gap-3">
+      <div class="flex items-center gap-3 flex-1">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white text-lg font-bold" style="background: linear-gradient(135deg, #6d28d9, #a78bfa);">
+          &#8220;
+        </div>
+        <div>
+          <h1 class="text-lg font-semibold text-gray-900 leading-tight">Quotes Gallery</h1>
+          <p class="text-xs text-gray-500" id="meta-text">Loading quotes…</p>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="relative w-full sm:w-72">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+        </svg>
+        <input id="search" type="text" placeholder="Search quotes or authors…" class="search-input" />
+      </div>
+
+      <!-- Random quote button -->
+      <button id="random-btn" class="btn btn-primary whitespace-nowrap">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+        </svg>
+        Surprise Me
+      </button>
+    </div>
+  </header>
+
+  <!-- Random Quote Modal -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(30,27,75,0.5); backdrop-filter: blur(4px);">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-8 relative fade-in">
+      <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+      <p class="text-xs uppercase tracking-widest text-purple-500 font-semibold mb-4">Random Quote</p>
+      <blockquote id="modal-content" class="quote-font text-2xl italic text-gray-800 leading-relaxed mb-6"></blockquote>
+      <div class="flex items-center justify-between">
+        <p id="modal-author" class="text-sm font-semibold text-gray-600"></p>
+        <div class="flex gap-2">
+          <button id="modal-copy" class="btn btn-ghost text-xs">Copy</button>
+          <button id="modal-next" class="btn btn-primary text-xs">Next</button>
+        </div>
+      </div>
+      <div id="modal-tags" class="flex flex-wrap gap-1 mt-4"></div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="max-w-6xl mx-auto px-4 py-8">
+
+    <!-- Active tag filter -->
+    <div id="tag-filter-bar" class="hidden mb-6 flex items-center gap-2">
+      <span class="text-sm text-gray-500">Filtered by:</span>
+      <span id="active-tag" class="tag"></span>
+      <button id="clear-tag" class="text-xs text-gray-400 hover:text-red-500 transition-colors ml-1">✕ clear</button>
+    </div>
+
+    <!-- Grid -->
+    <div id="grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+    <!-- Empty state -->
+    <div id="empty" class="hidden text-center py-24">
+      <div class="text-5xl mb-4">🔍</div>
+      <p class="text-gray-500 text-lg font-medium">No quotes matched your search.</p>
+      <p class="text-gray-400 text-sm mt-1">Try a different keyword or clear the filter.</p>
+    </div>
+
+    <!-- Pagination -->
+    <div id="pagination" class="mt-10 flex items-center justify-center gap-2 flex-wrap"></div>
+  </main>
+
+  <div id="toast">Copied to clipboard!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
